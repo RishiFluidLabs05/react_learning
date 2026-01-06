@@ -1,0 +1,49 @@
+import React, { useEffect, useState } from 'react'
+import Navbar from '../components/navbar'
+import Sidebar from '../components/sidebar'
+
+function About() {
+    const [posts, setPosts] = useState<Post[]>([]);
+    const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const getPosts = async () => {
+            try {
+                const response = await fetch('https://jsonplaceholder.typicode.com/posts');
+                if (!response.ok) throw new Error('Failed to fetch');
+
+                // 3. Type the JSON result
+                const data: Post[] = await response.json();
+                setPosts(data);
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Unknown error');
+            }
+        };
+
+        getPosts();
+    }, []);
+
+
+    return (
+        <>
+                    <Navbar />
+            <div className='flex space-x-5'>
+                <div className=''>
+
+                    <Sidebar />
+                </div>
+                <div className='mt-36'>
+                    {error && <p style={{ color: 'red' }}>{error}</p>}
+                    <ul>
+                        {posts.slice(0, 5).map(post => (
+                            <li key={post.id}>{post.title}</li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
+        </>
+    )
+}
+
+export default About
