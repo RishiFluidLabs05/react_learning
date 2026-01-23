@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import Navbar from '../components/navbar'
 import Sidebar from '../components/sidebar'
+import Post from '../components/post';
 
 function About() {
     const [posts, setPosts] = useState<Post[]>([]);
@@ -39,6 +40,17 @@ function About() {
                             <li key={post.id}>{post.title}</li>
                         ))}
                     </ul>
+
+
+                    <div>
+                        <Post />
+                        <Post />
+                        <Post />
+                        <Post />
+                        <Post />
+                        <Post />
+                        <Post />
+                    </div>
                 </div>
             </div>
 
