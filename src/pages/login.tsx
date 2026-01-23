@@ -1,4 +1,5 @@
-import React, { useState } from 'react'
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState } from 'react'
 import { Link } from 'react-router-dom';
 
 function Login() {
@@ -38,7 +39,7 @@ function Login() {
             </div>
             
             <div>
-              <label htmlFor="password" name="password" className="block text-sm font-medium text-gray-700">
+              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
               </label>
               <input

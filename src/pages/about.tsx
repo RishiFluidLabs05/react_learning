@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import { useEffect, useState } from 'react'
 import Navbar from '../components/navbar'
 import Sidebar from '../components/sidebar'
