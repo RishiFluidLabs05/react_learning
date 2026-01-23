@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from '../components/navbar'
 import Sidebar from '../components/sidebar'
 import Post from '../components/post';
 
 function About() {
-    const [posts, setPosts] = useState<Post[]>([]);
+    const [posts, setPosts] = useState([]);
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
@@ -14,7 +14,7 @@ function About() {
                 if (!response.ok) throw new Error('Failed to fetch');
 
                 // 3. Type the JSON result
-                const data: Post[] = await response.json();
+                const data = await response.json();
                 setPosts(data);
             } catch (err) {
                 setError(err instanceof Error ? err.message : 'Unknown error');
@@ -34,11 +34,11 @@ function About() {
                     <Sidebar />
                 </div>
                 <div className='mt-36'>
-                    {error && <p style={{ color: 'red' }}>{error}</p>}
+                    {/* {error && <p style={{ color: 'red' }}>{error}</p>} */}
                     <ul>
-                        {posts.slice(0, 5).map(post => (
+                        {/* {posts.slice(0, 5).map(post => (
                             <li key={post.id}>{post.title}</li>
-                        ))}
+                        ))} */} hello Devs!
                     </ul>
 
 
